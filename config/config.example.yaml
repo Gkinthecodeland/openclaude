@@ -1,0 +1,81 @@
+# OpenClaude Configuration
+# Copy this to config.yaml and customize
+
+telegram:
+  # Bot token from @BotFather (can also use TELEGRAM_BOT_TOKEN env var)
+  # bot_token: "your-token-here"
+
+  # Allowed Telegram user IDs (whitelist)
+  # Find your ID: message @userinfobot on Telegram
+  allowed_user_ids:
+    - 123456789
+
+claude:
+  # Path to claude CLI (auto-detected if on PATH)
+  # cli_path: /opt/homebrew/bin/claude
+
+  # Claude model to use (optional — uses default if not set)
+  # model: opus
+
+  # Maximum concurrent Claude sessions
+  max_concurrent_sessions: 3
+
+  # Session timeout in minutes (inactive sessions get cleaned up)
+  session_timeout_minutes: 30
+
+  # Default CLI arguments added to every call
+  default_args: []
+
+security:
+  # Quiet hours — no scheduled tasks run during this window
+  # Format: HH:MM-HH:MM in local time
+  quiet_hours: "23:00-07:00"
+
+scheduler:
+  tasks:
+    # Daily morning briefing
+    - name: morning-briefing
+      cron: "0 8 * * 1-5"  # 8 AM, Mon-Fri
+      prompt: >
+        Give me a brief morning briefing. Include:
+        1. Today's date and day of the week
+        2. Any scheduled tasks or reminders
+        3. A motivational thought for the day
+      enabled: false
+
+    # System health check
+    - name: health-check
+      cron: "0 */6 * * *"  # Every 6 hours
+      prompt: >
+        Run a quick system health check. Report on disk space,
+        memory usage, and any issues you can detect.
+      enabled: false
+
+    # Weekly summary
+    - name: weekly-summary
+      cron: "0 18 * * 5"  # 6 PM every Friday
+      prompt: >
+        Summarize the week's activities based on git logs and
+        any context available. Keep it concise.
+      enabled: false
+
+health:
+  # How often to auto-check health (in minutes)
+  check_interval_minutes: 60
+
+  # Cron for automatic health reports to Telegram
+  # report_cron: "0 9 * * *"
+
+logging:
+  # Log level: debug, info, warn, error
+  level: info
+
+  # Max number of log files to keep
+  max_files: 10
+
+  # Max size per log file in MB
+  max_size_mb: 50
+
+paths:
+  # Base data directory (default: ~/.openclaude)
+  # data_dir: ~/.openclaude

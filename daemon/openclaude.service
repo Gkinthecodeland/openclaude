@@ -1,0 +1,28 @@
+[Unit]
+Description=OpenClaude - Telegram to Claude Code Relay
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=__USER__
+Group=__GROUP__
+WorkingDirectory=__PROJECT_DIR__
+ExecStart=__NODE_PATH__ __PROJECT_DIR__/dist/relay.js
+Restart=on-failure
+RestartSec=10
+StandardOutput=append:__HOME__/.openclaude/logs/daemon.out.log
+StandardError=append:__HOME__/.openclaude/logs/daemon.err.log
+
+# Environment
+Environment=NODE_ENV=production
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+
+# Security hardening
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=__HOME__/.openclaude
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,46 @@
+{
+  "name": "openclaude",
+  "version": "1.0.0",
+  "description": "Replace OpenClaw with Claude Code + Telegram. Always-on AI assistant using your Max plan.",
+  "type": "module",
+  "main": "dist/relay.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/daemon.js start",
+    "stop": "node dist/daemon.js stop",
+    "dev": "tsx src/relay.ts",
+    "setup": "bash scripts/setup.sh",
+    "install-daemon": "bash scripts/install-daemon.sh",
+    "uninstall-daemon": "bash scripts/uninstall-daemon.sh",
+    "health": "tsx src/health.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "keywords": [
+    "claude",
+    "telegram",
+    "ai-assistant",
+    "claude-code",
+    "max-plan"
+  ],
+  "author": "George Kalogirou",
+  "license": "MIT",
+  "dependencies": {
+    "node-telegram-bot-api": "^0.66.0",
+    "yaml": "^2.4.1",
+    "node-cron": "^3.0.3",
+    "winston": "^3.13.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/node-telegram-bot-api": "^0.64.0",
+    "@types/node-cron": "^3.0.11",
+    "typescript": "^5.7.0",
+    "tsx": "^4.19.0",
+    "vitest": "^3.0.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
